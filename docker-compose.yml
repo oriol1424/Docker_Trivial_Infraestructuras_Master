@@ -1,0 +1,35 @@
+version: '3.8'
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: quiz_db
+
+    environment:
+      POSTGRES_USER: quizuser
+      POSTGRES_PASSWORD: infrastructuracontra
+      POSTGRES_DB: quiz_ranking_db
+
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    restart: always
+
+  app:
+    build: .
+    container_name: quiz_app
+
+    ports:
+      - "8080:8501"
+
+    depends_on:
+      - db
+
+    environment:
+      DB_HOST: db
+      POSTGRES_USER: quizuser
+      POSTGRES_PASSWORD: infrastructuracontra
+      POSTGRES_DB: quiz_ranking_db
+
+    restart: on-failure
+
+volumes:
+  db_data:
